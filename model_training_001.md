@@ -131,3 +131,38 @@ trainer.train()
 | `learning_rate` | `3e-4` (`0.0003`) | Controls how aggressively the model adjusts weights after each step. |
 
 As training runs, watch the **Training Loss** column in the output table—a steady decrease confirms that the model is learning from your dataset.
+
+---
+
+## Step 7: Test & Save Your Fine-Tuned Model
+
+### 1. Run Inference to Test Responses
+Add a new code cell to switch the model into fast inference mode and test it on a prompt:
+
+```python
+FastLanguageModel.for_inference(model)
+
+prompt = "### Instruction:\nExplain the moral of the story 'The Tortoise and the Hare'.\n\n### Response:\n"
+inputs = tokenizer([prompt], return_tensors="pt").to("cuda")
+
+outputs = model.generate(**inputs, max_new_tokens=64)
+print(tokenizer.decode(outputs[0], skip_special_tokens=True))
+```
+
+### 2. Save Your Trained LoRA Adapters
+Because Google Colab resets temporary session storage when you disconnect, save your trained LoRA adapter weights locally (or mount Google Drive) before closing the tab:
+
+```python
+# Save LoRA adapter weights and tokenizer to a local folder
+model.save_pretrained("lora_model")
+tokenizer.save_pretrained("lora_model")
+```
+
+To persist them permanently in Google Drive:
+```python
+from google.colab import drive
+drive.mount('/content/drive')
+
+model.save_pretrained("/content/drive/MyDrive/llama3_finetuned_lora")
+tokenizer.save_pretrained("/content/drive/MyDrive/llama3_finetuned_lora")
+```

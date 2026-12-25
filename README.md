@@ -8,13 +8,13 @@ A hands-on machine learning repository containing practical notebooks, datasets,
 
 | File | Description |
 | :--- | :--- |
-| `mode_training_001.md` | Complete step-by-step guide for fine-tuning **Llama 3.2 3B** on a custom CSV dataset using **Unsloth** and a free **Google Colab T4 GPU**. |
+| `model_training_001.md` | Complete step-by-step guide for fine-tuning **Llama 3.2 3B** on a custom CSV dataset using **Unsloth** and a free **Google Colab T4 GPU**. |
 | `RAG_YouTube_Tutorial.ipynb` | Jupyter/Colab notebook demonstrating a Retrieval-Augmented Generation (RAG) pipeline. |
 | `LICENSE` | GNU General Public License v3.0 (GPL-3.0). |
 
 ---
 
-## Featured Guide: Free Cloud LLM Fine-Tuning (`mode_training_001.md`)
+## Featured Guide: Free Cloud LLM Fine-Tuning (`model_training_001.md`)
 
 ### Overview
 This workflow demonstrates how to customize open-weight Large Language Models without needing local GPU hardware:
@@ -25,7 +25,7 @@ This workflow demonstrates how to customize open-weight Large Language Models wi
 
 ### Quickstart
 1. Open **Google Colab** and switch your runtime to **T4 GPU** (`Runtime` -> `Change runtime type` -> `T4 GPU`).
-2. Follow the 6-step walkthrough in [`mode_training_001.md`](./mode_training_001.md) to:
+2. Follow the 6-step walkthrough in [`model_training_001.md`](./model_training_001.md) to:
    - Clean and upload your `.csv` training dataset
    - Install `unsloth`
    - Load the 4-bit base model with LoRA adapters
